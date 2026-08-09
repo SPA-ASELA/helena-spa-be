@@ -5,13 +5,13 @@ const contactController = require('../../controllers/contact.controller');
 const router = express.Router();
 
 router
-    .route('/')
-    .post(contactController.submitContact)
-    .get(auth('manageContact'), contactController.getAllContacts)
-    .patch(auth('manageContact'), contactController.changeContactStatus);
+  .route('/')
+  .post(contactController.submitContact)
+  .get(auth('manageContact'), contactController.getAllContacts)
+  .patch(auth('manageContact'), contactController.changeContactStatus);
 router.get('/:contactId', auth('manageContact'), contactController.getContactById);
 
-module.exports = router
+module.exports = router;
 
 /**
  * @swagger
@@ -47,7 +47,7 @@ module.exports = router
  *                  description: must be unique
  *                phone:
  *                  type: string
- *                comment:  
+ *                comment:
  *                  type: string
  *              example:
  *                name: fake name
@@ -61,9 +61,9 @@ module.exports = router
  *            application/json:
  *              schema:
  *                 $ref: '#/components/schemas/Contact'
- *        "400":    
+ *        "400":
  *          $ref: '#/components/responses/DuplicateEmail'
- * 
+ *
  *    get:
  *      summary: Get all contacts
  *      tags: [Contacts]

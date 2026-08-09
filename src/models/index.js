@@ -4,3 +4,6 @@ module.exports.Contact = require('./contact.model');
 module.exports.Booking = require('./booking.model');
 module.exports.Store = require('./store.model');
 module.exports.Order = require('./order.model');
+module.exports.MenuItem = require('./menuItem.model');
+module.exports.PriceItem = require('./priceItem.model');
+module.exports.Blog = require('./blog.model');

@@ -50,7 +50,7 @@ const orderSchema = mongoose.Schema(
       type: String,
       enum: ['pending', 'accepted', 'rejected'],
       default: 'pending',
-    }
+    },
   },
   {
     timestamps: true,

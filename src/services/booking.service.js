@@ -1,6 +1,6 @@
+const httpStatus = require('http-status');
 const { Booking } = require('../models');
 const ApiError = require('../utils/ApiError');
-const httpStatus = require('http-status');
 const { sendEmailNotification } = require('../utils/emailNotification');
 const { sendSmsNotification } = require('../utils/smsNotification');
 
@@ -10,24 +10,24 @@ const { sendSmsNotification } = require('../utils/smsNotification');
  * @returns {Promise<Booking>}
  */
 const createBooking = async (data) => {
-    const booking = await Booking.create(data);
+  const booking = await Booking.create(data);
 
-    // Send notifications
-    try {
-        await sendEmailNotification(booking);
-        console.log('📧 Email notification sent immediately after booking creation.');
-    } catch (error) {
-        console.error('Failed to send email notification:', error);
-    }
+  // Send notifications
+  try {
+    await sendEmailNotification(booking);
+    console.log('📧 Email notification sent immediately after booking creation.');
+  } catch (error) {
+    console.error('Failed to send email notification:', error);
+  }
 
-    try {
-        await sendSmsNotification(booking);
-        console.log('📱 SMS notification sent immediately after booking creation.');
-    } catch (error) {
-        console.error('Failed to send SMS notification:', error);
-    }
+  try {
+    await sendSmsNotification(booking);
+    console.log('📱 SMS notification sent immediately after booking creation.');
+  } catch (error) {
+    console.error('Failed to send SMS notification:', error);
+  }
 
-    return booking;
+  return booking;
 };
 
 /**
@@ -40,11 +40,11 @@ const createBooking = async (data) => {
  * @returns {Promise<QueryResult>}
  */
 const getAllBookings = async (filter, options) => {
-    if (filter.status === 'all') {
-        delete filter.status;
-    }
-    const bookings = await Booking.paginate(filter, options);
-    return bookings;
+  if (filter.status === 'all') {
+    delete filter.status;
+  }
+  const bookings = await Booking.paginate(filter, options);
+  return bookings;
 };
 
 /**
@@ -53,26 +53,26 @@ const getAllBookings = async (filter, options) => {
  * @returns {Promise<Booking>}
  */
 const getBooking = async (id) => {
-    const booking = await Booking.findById(id);
-    if (!booking) {
-        throw new ApiError(httpStatus.NOT_FOUND, 'Booking not found');
-    }
-    return booking;
+  const booking = await Booking.findById(id);
+  if (!booking) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'Booking not found');
+  }
+  return booking;
 };
 
 const changeBookingStatus = async (id, status) => {
-    const booking = await Booking.findById(id);
-    if (!booking) {
-        throw new ApiError(httpStatus.NOT_FOUND, 'Booking not found');
-    }
-    booking.status = status;
-    await booking.save();
-    return booking;
+  const booking = await Booking.findById(id);
+  if (!booking) {
+    throw new ApiError(httpStatus.NOT_FOUND, 'Booking not found');
+  }
+  booking.status = status;
+  await booking.save();
+  return booking;
 };
 
 module.exports = {
-    createBooking,
-    getAllBookings,
-    getBooking,
-    changeBookingStatus
-}
+  createBooking,
+  getAllBookings,
+  getBooking,
+  changeBookingStatus,
+};

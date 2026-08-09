@@ -5,13 +5,13 @@ const bookingController = require('../../controllers/booking.controller');
 const router = express.Router();
 
 router
-    .route('/')
-    .post(bookingController.createBooking)
-    .get(auth('manageBooking'), bookingController.getAllBookings)
-    .patch(auth('manageBooking'), bookingController.changeBookingStatus);
+  .route('/')
+  .post(bookingController.createBooking)
+  .get(auth('manageBooking'), bookingController.getAllBookings)
+  .patch(auth('manageBooking'), bookingController.changeBookingStatus);
 router.get('/:bookingId', auth('manageBooking'), bookingController.getBooking);
 
-module.exports = router
+module.exports = router;
 
 /**
  * @swagger
@@ -47,7 +47,7 @@ module.exports = router
  *                  description: must be unique
  *                phone:
  *                  type: string
- *                comment:  
+ *                comment:
  *                  type: string
  *              example:
  *                name: fake name
@@ -61,7 +61,7 @@ module.exports = router
  *            application/json:
  *              schema:
  *                type: object
- *                properties: 
+ *                properties:
  *                  booking:
  *                    $ref: '#/components/schemas/Booking'
  *        "400":

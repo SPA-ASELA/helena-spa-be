@@ -6,3 +6,6 @@ module.exports.contactService = require('./contact.service');
 module.exports.bookingService = require('./booking.service');
 module.exports.storeService = require('./store.service');
 module.exports.orderService = require('./order.service');
+module.exports.menuItemService = require('./menuItem.service');
+module.exports.priceItemService = require('./priceItem.service');
+module.exports.blogService = require('./blog.service');

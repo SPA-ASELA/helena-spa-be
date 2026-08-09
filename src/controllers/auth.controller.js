@@ -28,7 +28,7 @@ const refreshTokens = catchAsync(async (req, res) => {
 const changePassword = catchAsync(async (req, res) => {
   await authService.changePassword(req.user.id, req.body.oldPassword, req.body.newPassword);
   res.status(httpStatus.NO_CONTENT).send();
-})
+});
 
 const forgotPassword = catchAsync(async (req, res) => {
   const resetPasswordToken = await tokenService.generateResetPasswordToken(req.body.email);

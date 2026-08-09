@@ -60,7 +60,7 @@ const refreshAuth = async (refreshToken) => {
  */
 const changePassword = async (userId, currentPassword, newPassword) => {
   const user = await userService.getUserById(userId);
-  
+
   if (!user || !(await user.isPasswordMatch(currentPassword))) {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Incorrect old password');
   }

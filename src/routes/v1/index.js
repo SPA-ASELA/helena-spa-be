@@ -7,6 +7,9 @@ const contact = require('./contact.route');
 const bookings = require('./booking.route');
 const store = require('./store.route');
 const orders = require('./orders.route');
+const menuItem = require('./menuItem.route');
+const priceItem = require('./priceItem.route');
+const blog = require('./blog.route');
 
 const router = express.Router();
 
@@ -34,6 +37,18 @@ const defaultRoutes = [
   {
     path: '/orders',
     route: orders,
+  },
+  {
+    path: '/menu',
+    route: menuItem,
+  },
+  {
+    path: '/price',
+    route: priceItem,
+  },
+  {
+    path: '/blogs',
+    route: blog,
   },
 ];
 
