@@ -76,6 +76,10 @@ const deleteItem = async (id) => {
   return item;
 };
 
+const reorderItems = async (items) => {
+  await Promise.all(items.map(({ id, order }) => PriceItem.findByIdAndUpdate(id, { order }, { new: true })));
+};
+
 module.exports = {
   addItem,
   getItems,
@@ -84,4 +88,5 @@ module.exports = {
   updateItem,
   changeStatus,
   deleteItem,
+  reorderItems,
 };

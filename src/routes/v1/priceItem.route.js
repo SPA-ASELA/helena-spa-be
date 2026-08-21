@@ -15,6 +15,7 @@ router.post('/add-item', auth('manageStore'), imgUpload.single('image'), priceCo
 router.get('/get-items-admin', auth('manageStore'), priceController.getItemsAdmin);
 router.patch('/update-item/:id', auth('manageStore'), imgUpload.single('image'), priceController.updateItem);
 router.patch('/change-status', auth('manageStore'), priceController.changeStatus);
+router.patch('/reorder-items', auth('manageStore'), priceController.reorderItems);
 router.delete('/delete-item/:id', auth('manageStore'), priceController.deleteItem);
 
 module.exports = router;

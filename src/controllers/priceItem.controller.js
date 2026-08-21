@@ -45,6 +45,11 @@ const deleteItem = catchAsync(async (req, res) => {
   res.status(httpStatus.NO_CONTENT).send();
 });
 
+const reorderItems = catchAsync(async (req, res) => {
+  await priceItemService.reorderItems(req.body.items);
+  res.status(httpStatus.OK).send({ message: 'Order updated' });
+});
+
 module.exports = {
   addItem,
   getItems,
@@ -53,4 +58,5 @@ module.exports = {
   updateItem,
   changeStatus,
   deleteItem,
+  reorderItems,
 };
