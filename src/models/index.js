@@ -7,3 +7,4 @@ module.exports.Order = require('./order.model');
 module.exports.MenuItem = require('./menuItem.model');
 module.exports.PriceItem = require('./priceItem.model');
 module.exports.Blog = require('./blog.model');
+module.exports.BlogRevision = require('./blogRevision.model');
