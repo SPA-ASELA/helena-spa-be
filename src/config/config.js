@@ -16,13 +16,23 @@ const envVarsSchema = Joi.object()
       .default(10)
       .description('minutes after which reset password token expires'),
     JWT_VERIFY_EMAIL_EXPIRATION_MINUTES: Joi.number()
-      .default(10)
+      .default(60)
       .description('minutes after which verify email token expires'),
-    SMTP_HOST: Joi.string().description('server that will send the emails'),
+    SMTP_HOST: Joi.string().allow('').description('server that will send the emails'),
     SMTP_PORT: Joi.number().description('port to connect to the email server'),
-    SMTP_USERNAME: Joi.string().description('username for email server'),
-    SMTP_PASSWORD: Joi.string().description('password for email server'),
-    EMAIL_FROM: Joi.string().description('the from field in the emails sent by the app'),
+    SMTP_USERNAME: Joi.string().allow('').description('username for email server'),
+    SMTP_PASSWORD: Joi.string().allow('').description('password for email server'),
+    EMAIL_FROM: Joi.string().allow('').description('the from field in the emails sent by the app'),
+    RESEND_API_KEY: Joi.string().allow('').description('Resend API key for transactional emails'),
+    FRONTEND_URL: Joi.string().default('https://helenaspa.lk').description('Frontend base URL'),
+    ADMIN_NOTIFICATION_EMAIL: Joi.string().allow('').description('Email to notify on new blog submissions'),
+    GOOGLE_CLIENT_ID: Joi.string().allow('').description('Google OAuth Web Client ID'),
+    TURNSTILE_SECRET_KEY: Joi.string().allow('').description('Cloudflare Turnstile secret key'),
+    REQUIRE_EMAIL_VERIFICATION: Joi.string()
+      .valid('true', 'false')
+      .default('true')
+      .description('Require verified email to write/submit posts'),
+    ALLOWED_ORIGINS: Joi.string().allow('').description('Comma-separated CORS allowed origins'),
   })
   .unknown();
 
@@ -32,9 +42,33 @@ if (error) {
   throw new Error(`Config validation error: ${error.message}`);
 }
 
+const defaultAllowedOrigins = [
+  'https://helenaspa.lk',
+  'https://www.helenaspa.lk',
+  'https://admin.helenaspa.lk',
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+
+const allowedOrigins = envVars.ALLOWED_ORIGINS
+  ? envVars.ALLOWED_ORIGINS.split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  : defaultAllowedOrigins;
+
 module.exports = {
   env: envVars.NODE_ENV,
   port: envVars.PORT,
+  frontendUrl: (envVars.FRONTEND_URL || 'https://helenaspa.lk').replace(/\/+$/, ''),
+  allowedOrigins,
+  adminNotificationEmail: envVars.ADMIN_NOTIFICATION_EMAIL || '',
+  google: {
+    clientId: envVars.GOOGLE_CLIENT_ID || '',
+  },
+  turnstile: {
+    secretKey: envVars.TURNSTILE_SECRET_KEY || '',
+  },
+  requireEmailVerification: envVars.REQUIRE_EMAIL_VERIFICATION === 'true',
   mongoose: {
     url: envVars.MONGODB_URL + (envVars.NODE_ENV === 'test' ? '-test' : ''),
     options: {
@@ -51,14 +85,19 @@ module.exports = {
     verifyEmailExpirationMinutes: envVars.JWT_VERIFY_EMAIL_EXPIRATION_MINUTES,
   },
   email: {
+    resendApiKey: envVars.RESEND_API_KEY || '',
     smtp: {
       host: envVars.SMTP_HOST,
-      port: envVars.SMTP_PORT,
+      port: Number(envVars.SMTP_PORT) || 587,
+      secure: Number(envVars.SMTP_PORT) === 465,
+      connectionTimeout: 5000,
+      greetingTimeout: 5000,
+      socketTimeout: 8000,
       auth: {
         user: envVars.SMTP_USERNAME,
         pass: envVars.SMTP_PASSWORD,
       },
     },
-    from: envVars.EMAIL_FROM,
+    from: envVars.EMAIL_FROM || 'Helena Spa <noreply@helenaspa.lk>',
   },
 };

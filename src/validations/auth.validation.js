@@ -5,15 +5,23 @@ const register = {
   body: Joi.object().keys({
     email: Joi.string().required().email(),
     password: Joi.string().required().custom(password),
-    name: Joi.string().required(),
+    name: Joi.string().trim().min(2).max(80).required(),
+    captchaToken: Joi.string().allow(''),
   }),
 };
 
 const login = {
   body: Joi.object().keys({
-    email: Joi.string().required(),
+    email: Joi.string().trim().required(), // allows legacy username-style admin login (e.g. "admin")
     password: Joi.string().required(),
-    role: Joi.string().required().valid('user', 'admin'),
+    role: Joi.string().valid('user', 'admin'), // optional for backward compatibility with existing admin app
+    captchaToken: Joi.string().allow(''),
+  }),
+};
+
+const googleLogin = {
+  body: Joi.object().keys({
+    idToken: Joi.string().required(),
   }),
 };
 
@@ -39,6 +47,7 @@ const changePassword = {
 const forgotPassword = {
   body: Joi.object().keys({
     email: Joi.string().email().required(),
+    captchaToken: Joi.string().allow(''),
   }),
 };
 
@@ -60,6 +69,7 @@ const verifyEmail = {
 module.exports = {
   register,
   login,
+  googleLogin,
   logout,
   refreshTokens,
   changePassword,

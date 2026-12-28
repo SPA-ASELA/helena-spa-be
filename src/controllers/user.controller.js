@@ -10,10 +10,26 @@ const createUser = catchAsync(async (req, res) => {
 });
 
 const getUsers = catchAsync(async (req, res) => {
-  const filter = pick(req.query, ['name', 'role']);
+  const filter = pick(req.query, ['role', 'isBlocked']);
+  if (req.query.searchKey) {
+    const escaped = String(req.query.searchKey).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [{ name: { $regex: escaped, $options: 'i' } }, { email: { $regex: escaped, $options: 'i' } }];
+  } else if (req.query.name) {
+    const escaped = String(req.query.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.name = { $regex: escaped, $options: 'i' };
+  }
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
   const result = await userService.queryUsers(filter, options);
   res.send(result);
+});
+
+const getMe = catchAsync(async (req, res) => {
+  res.send(req.user);
+});
+
+const updateMe = catchAsync(async (req, res) => {
+  const user = await userService.updateOwnProfile(req.user.id, req.body, req.file);
+  res.send(user);
 });
 
 const getUser = catchAsync(async (req, res) => {
@@ -29,6 +45,11 @@ const updateUser = catchAsync(async (req, res) => {
   res.send(user);
 });
 
+const setBlockStatus = catchAsync(async (req, res) => {
+  const user = await userService.setUserBlocked(req.user.id, req.params.userId, req.body.isBlocked);
+  res.send(user);
+});
+
 const deleteUser = catchAsync(async (req, res) => {
   await userService.deleteUserById(req.params.userId);
   res.status(httpStatus.NO_CONTENT).send();
@@ -37,7 +58,10 @@ const deleteUser = catchAsync(async (req, res) => {
 module.exports = {
   createUser,
   getUsers,
+  getMe,
+  updateMe,
   getUser,
   updateUser,
+  setBlockStatus,
   deleteUser,
 };
